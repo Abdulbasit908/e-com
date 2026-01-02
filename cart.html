@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="min-h-screen flex flex-col bg-gray-50 text-gray-900">
+
+  <!-- Header -->
+  <header class="bg-white shadow-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold text-green-600 flex items-center gap-2">
+        <i class="fas fa-shopping-cart"></i> Your Cart
+      </h1>
+      <nav class="space-x-6 flex items-center">
+        <a href="index.html" class="hover:text-green-600"><i class="fas fa-home"></i> Home</a>
+        <a href="cart.html" class="hover:text-green-600"><i class="fas fa-shopping-cart"></i> Cart</a>
+        <button onclick="logout()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+    <section class="max-w-4xl mx-auto py-12 px-4">
+      <h2 class="text-2xl font-semibold mb-6">Your Items</h2>
+
+      <!-- Cart Item -->
+      <div class="bg-white shadow rounded-lg p-4 flex items-center justify-between mb-4">
+        <div class="flex items-center gap-4">
+          <img src="https://source.unsplash.com/100x100/?pizza" alt="Chicken Pizza" class="w-20 h-20 object-cover rounded">
+          <div>
+            <h3 class="text-lg font-semibold">Chicken Pizza</h3>
+            <p class="text-gray-600">Price: Rs 800</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="w-8 h-8 flex items-center justify-center bg-gray-200 rounded hover:bg-gray-300"><i class="fas fa-minus"></i></button>
+          <span class="px-3">1</span>
+          <button class="w-8 h-8 flex items-center justify-center bg-gray-200 rounded hover:bg-gray-300"><i class="fas fa-plus"></i></button>
+        </div>
+      </div>
+
+      <!-- Total -->
+      <div class="bg-white shadow rounded-lg p-4 flex justify-between items-center mb-6">
+        <h3 class="text-lg font-semibold">Total:</h3>
+        <span class="text-xl font-bold text-green-600">Rs 800</span>
+      </div>
+
+      <!-- Coupon -->
+      <div class="bg-white shadow rounded-lg p-4 flex gap-3 items-center">
+        <input type="text" placeholder="Coupon Code" class="flex-1 border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500">
+        <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"><i class="fas fa-tag"></i> Apply</button>
+      </div>
+
+      <!-- Checkout -->
+      <div class="mt-6 text-right">
+        <button class="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700">
+          <i class="fas fa-credit-card"></i> Proceed to Checkout
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-gray-300 mt-auto">
+    <div class="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Brand -->
+      <div>
+        <h3 class="text-xl font-bold text-green-500 flex items-center gap-2">
+          <i class="fas fa-utensils"></i> Food Ordering
+        </h3>
+        <p class="mt-3 text-sm text-gray-400">
+          Delicious food delivered fast. Minimalistic & VIP experience for your cravings.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="text-lg font-semibold mb-3 text-white">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="index.html" class="hover:text-green-500"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="cart.html" class="hover:text-green-500"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+          <li><a href="#" class="hover:text-green-500"><i class="fas fa-phone"></i> Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media -->
+      <div>
+        <h4 class="text-lg font-semibold mb-3 text-white">Follow Us</h4>
+        <div class="flex space-x-4 text-xl">
+          <a href="#" class="hover:text-green-500"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="hover:text-green-500"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-green-500"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-green-500"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom -->
+    <div class="border-t border-gray-700 text-center py-4 text-sm text-gray-400">
+      © 2025 Food App — All Rights Reserved
+    </div>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+
+</html>
