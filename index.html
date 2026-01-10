@@ -7,6 +7,16 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Hide all content until auth is verified */
+    body {
+      overflow: hidden;
+    }
+    header, section, footer {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
 </head>
 
 <body class="bg-gray-50 text-gray-900">

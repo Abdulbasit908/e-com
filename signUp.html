@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 
-<body class="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white font-[Poppins]">
+<body
+  class="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white font-[Poppins]">
 
   <!-- Card -->
   <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-xl w-full max-w-sm p-8 text-center">
@@ -29,6 +30,14 @@
       <input type="password" id="signupPassword" placeholder="Password"
         class="w-full bg-transparent py-3 text-white placeholder-gray-400 focus:outline-none" />
     </div>
+
+    <!-- Confirm Password -->
+    <div class="flex items-center bg-white/10 rounded-lg mb-4 px-3">
+      <i class="fas fa-lock text-green-400 mr-2"></i>
+      <input type="password" id="signupConfirmPassword" placeholder="Confirm Password"
+        class="w-full bg-transparent py-3 text-white placeholder-gray-400 focus:outline-none" />
+    </div>
+
 
     <!-- Signup Button -->
     <button onclick="signup()"

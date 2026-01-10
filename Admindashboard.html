@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* 🔐 SECURITY: Hide all content until auth is verified */
+    body {
+      overflow: hidden;
+    }
+    .admin-container {
+      display: none;
+    }
+    .admin-container.auth-verified {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <!-- 🔐 SECURITY LOADER: Blocks content until auth is verified -->
+  <div id="loader" class="fixed inset-0 bg-white flex justify-center items-center text-xl z-50">
+    <i class="fas fa-spinner fa-spin text-blue-600 text-3xl"></i> &nbsp; Verifying Access...
+  </div>
+
+  <div class="admin-container">
+    
+    <!-- 🔹 SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>E-Com Admin</h2>
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-item active" data-page="dashboard">
+              <i class="fas fa-chart-line"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="users">
+              <i class="fas fa-users"></i>
+              <span>Users</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="categories">
+              <i class="fas fa-list"></i>
+              <span>Categories</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="products">
+              <i class="fas fa-box"></i>
+              <span>Products</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-item" data-page="orders">
+              <i class="fas fa-shopping-cart"></i>
+              <span>Orders</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="logout-btn" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- 🔹 MAIN CONTENT -->
+    <main class="main-content">
+      
+      <!-- 🔹 HEADER -->
+      <header class="admin-header">
+        <h1>Admin Dashboard</h1>
+        <div class="header-right">
+          <span class="user-info" id="userInfo">Admin</span>
+          <button class="profile-btn" onclick="toggleProfileMenu()">
+            <i class="fas fa-user-circle"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- 🔹 PAGE CONTAINER -->
+      <div class="page-container">
+
+        <!-- ========== DASHBOARD PAGE ========== -->
+        <div class="page" id="dashboard-page">
+          <h2>Dashboard Overview</h2>
+          
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon users">
+                <i class="fas fa-users"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Total Users</h3>
+                <p class="stat-number" id="totalUsers">0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon categories">
+                <i class="fas fa-list"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Total Categories</h3>
+                <p class="stat-number" id="totalCategories">0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon products">
+                <i class="fas fa-box"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Total Products</h3>
+                <p class="stat-number" id="totalProducts">0</p>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon orders">
+                <i class="fas fa-shopping-cart"></i>
+              </div>
+              <div class="stat-info">
+                <h3>Total Orders</h3>
+                <p class="stat-number" id="totalOrders">0</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-charts">
+            <div class="chart-container">
+              <h3>Recent Orders</h3>
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                  <tr>
+                    <td colspan="5" class="empty-state">No orders yet</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== USERS PAGE ========== -->
+        <div class="page hidden" id="users-page">
+          <div class="page-header">
+            <h2>Users Management</h2>
+          </div>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Created Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr>
+                  <td colspan="5" class="empty-state">No users found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ========== CATEGORIES PAGE ========== -->
+        <div class="page hidden" id="categories-page">
+          <div class="page-header">
+            <h2>Categories Management</h2>
+            <button class="btn-primary" onclick="openAddCategoryModal()">
+              <i class="fas fa-plus"></i> Add Category
+            </button>
+          </div>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Category ID</th>
+                  <th>Name</th>
+                  <th>Description</th>
+                  <th>Products</th>
+                  <th>Created Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="categoriesTableBody">
+                <tr>
+                  <td colspan="6" class="empty-state">No categories found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ========== PRODUCTS PAGE ========== -->
+        <div class="page hidden" id="products-page">
+          <div class="page-header">
+            <h2>Products Management</h2>
+            <button class="btn-primary" onclick="openAddProductModal()">
+              <i class="fas fa-plus"></i> Add Product
+            </button>
+          </div>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Product ID</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Created Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productsTableBody">
+                <tr>
+                  <td colspan="7" class="empty-state">No products found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ========== ORDERS PAGE ========== -->
+        <div class="page hidden" id="orders-page">
+          <div class="page-header">
+            <h2>Orders Management</h2>
+          </div>
+
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Total</th>
+                  <th>Items</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTableBody">
+                <tr>
+                  <td colspan="7" class="empty-state">No orders found</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- 🔹 ADD CATEGORY MODAL -->
+  <div class="modal hidden" id="addCategoryModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Category</h2>
+        <button class="close-btn" onclick="closeAddCategoryModal()">&times;</button>
+      </div>
+      <form onsubmit="addCategory(event)">
+        <div class="form-group">
+          <label for="categoryName">Category Name</label>
+          <input type="text" id="categoryName" required>
+        </div>
+        <div class="form-group">
+          <label for="categoryDesc">Description</label>
+          <textarea id="categoryDesc" rows="4"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Add Category</button>
+          <button type="button" class="btn-secondary" onclick="closeAddCategoryModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔹 ADD PRODUCT MODAL -->
+  <div class="modal hidden" id="addProductModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Add Product</h2>
+        <button class="close-btn" onclick="closeAddProductModal()">&times;</button>
+      </div>
+      <form onsubmit="addProduct(event)">
+        <div class="form-group">
+          <label for="productName">Product Name</label>
+          <input type="text" id="productName" required>
+        </div>
+        <div class="form-group">
+          <label for="productCategory">Category</label>
+          <select id="productCategory" required>
+            <option value="">Select Category</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="productPrice">Price</label>
+          <input type="number" id="productPrice" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label for="productStock">Stock</label>
+          <input type="number" id="productStock" required>
+        </div>
+        <div class="form-group">
+          <label for="productDesc">Description</label>
+          <textarea id="productDesc" rows="4"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Add Product</button>
+          <button type="button" class="btn-secondary" onclick="closeAddProductModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🔹 OVERLAY -->
+  <div class="modal-overlay hidden" id="modalOverlay" onclick="closeAllModals()"></div>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js"></script>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
